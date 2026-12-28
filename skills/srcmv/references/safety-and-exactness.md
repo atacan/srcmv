@@ -53,7 +53,8 @@ The default release caps include 1,000 operations, 1,000 distinct operation path
 | Edit conflict | Fix selectors, anchors, overlaps, aliases, or preconditions; preview again |
 | Unsupported path/platform/filesystem/link/device | Stop; do not bypass the safety check |
 | Resource limit | Reduce the requested scope without weakening configured maxima |
-| Transaction busy or recovery required | Stop mutation and use the recovery workflow |
+| Transaction busy (`TRANSACTION_BUSY`) | Wait, then retry; never poll tightly, bypass, or remove the lock |
+| Recovery required (`TRANSACTION_RECOVERY_REQUIRED`) | Stop mutation and use the recovery workflow |
 | Corrupt control or transaction record | Stop; do not repair or delete records ad hoc |
 
 Warnings do not alter the plan digest. Review `OBSERVATION_MAY_BE_STALE`, `METADATA_NOT_PRESERVED`, and `DIFF_TRUNCATED` explicitly rather than treating a successful exit as the only acceptance signal.
